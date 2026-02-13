@@ -7,10 +7,15 @@
     <title>Be My Valentine 💖</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+
     <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Quicksand:wght@400;700&display=swap"
         rel="stylesheet">
 
     <style>
+        html, body {
+            height: 100%;
+        }
+
         body {
             font-family: 'Quicksand', sans-serif;
         }
@@ -33,17 +38,18 @@
             }
 
             100% {
-                transform: translateY(-120vh);
+                transform: translateY(-120dvh);
                 opacity: 0;
             }
         }
     </style>
 </head>
 
-<body class="bg-black text-pink-400 overflow-hidden">
+<body class="bg-black text-pink-400">
 
     <!-- MAIN SCREEN -->
-    <div id="main" class="min-h-screen flex flex-col items-center justify-center text-center px-6 relative">
+    <div id="main"
+        class="min-h-[100dvh] flex flex-col items-center justify-center text-center px-6 relative">
 
         <h1 class="text-4xl sm:text-5xl md:text-6xl mb-6 title-font text-pink-500">
             My Handsome Husband 💕
@@ -62,7 +68,9 @@
             </button>
 
             <!-- NO BUTTON -->
-            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()"
+            <button id="noBtn"
+                onmouseover="moveNo()"
+                onclick="moveNo()"
                 class="bg-black border-2 border-pink-500 text-pink-400 text-lg px-8 py-3 rounded-full font-bold absolute sm:static">
                 No 😏
             </button>
@@ -72,7 +80,7 @@
 
     <!-- MINI GAME -->
     <div id="game"
-        class="hidden min-h-screen flex flex-col items-center justify-center bg-pink-500 text-black text-center relative overflow-hidden px-4">
+        class="hidden min-h-[100dvh] flex flex-col items-center justify-center bg-pink-500 text-black text-center relative overflow-hidden px-4">
 
         <h2 class="text-3xl sm:text-4xl title-font mb-4">Catch 5 Hearts to Win Me 💘</h2>
         <p class="mb-4 text-base sm:text-lg">Tap the floating hearts!</p>
@@ -82,20 +90,20 @@
 
     <script>
         const noBtn = document.getElementById("noBtn");
+        let count = 0;
 
         function moveNo() {
-            const buttonWidth = noBtn.offsetWidth;
-            const buttonHeight = noBtn.offsetHeight;
+            const rect = noBtn.getBoundingClientRect();
 
-            const maxX = window.innerWidth - buttonWidth - 20;
-            const maxY = window.innerHeight - buttonHeight - 20;
+            const maxX = document.documentElement.clientWidth - rect.width;
+            const maxY = document.documentElement.clientHeight - rect.height;
 
             const x = Math.random() * maxX;
             const y = Math.random() * maxY;
 
             noBtn.style.position = "fixed";
-            noBtn.style.left = x + "px";
-            noBtn.style.top = y + "px";
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
         }
 
         function startGame() {
@@ -104,12 +112,11 @@
             spawnHearts();
         }
 
-        let count = 0;
-
         function spawnHearts() {
             const gameArea = document.getElementById("game");
 
             const interval = setInterval(() => {
+
                 if (count >= 5) {
                     clearInterval(interval);
                     victory();
@@ -120,12 +127,14 @@
                 heart.innerHTML = "💖";
                 heart.classList.add("heart");
 
-                heart.style.left = Math.random() * (window.innerWidth - 30) + "px";
+                heart.style.left =
+                    Math.random() * (document.documentElement.clientWidth - 30) + "px";
                 heart.style.bottom = "0px";
 
                 heart.onclick = function () {
                     count++;
-                    document.getElementById("score").innerText = "Hearts: " + count + " / 5";
+                    document.getElementById("score").innerText =
+                        "Hearts: " + count + " / 5";
                     heart.remove();
                 };
 
@@ -140,15 +149,15 @@
 
         function victory() {
             document.body.innerHTML = `
-    <div class="min-h-screen flex flex-col items-center justify-center bg-black text-pink-500 text-center px-6">
-        <h1 class="text-4xl sm:text-6xl mb-6 title-font">He Wins My Heart! 💞</h1>
-        <div class="text-6xl sm:text-8xl mb-6">👩‍❤️‍👨</div>
-        <p class="text-xl sm:text-2xl font-bold text-pink-300">
-            Afra + Shahat = Forever & Always 💍💖
-        </p>
-        <div class="mt-8 text-3xl sm:text-4xl animate-bounce">💖 💖 💖</div>
-    </div>
-    `;
+                <div class="min-h-[100dvh] flex flex-col items-center justify-center bg-black text-pink-500 text-center px-6">
+                    <h1 class="text-4xl sm:text-6xl mb-6 title-font">He Wins My Heart! 💞</h1>
+                    <div class="text-6xl sm:text-8xl mb-6">👩‍❤️‍👨</div>
+                    <p class="text-xl sm:text-2xl font-bold text-pink-300">
+                        Afra + Shahat = Forever & Always 💍💖
+                    </p>
+                    <div class="mt-8 text-3xl sm:text-4xl animate-bounce">💖 💖 💖</div>
+                </div>
+            `;
         }
     </script>
 
